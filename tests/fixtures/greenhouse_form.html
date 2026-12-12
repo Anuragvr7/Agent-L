@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><body>
+<form id="application_form" onsubmit="event.preventDefault(); document.body.innerHTML='<h1>Thank you for applying!</h1>'">
+  <label for="first_name">First Name *</label><input id="first_name" name="first_name" required>
+  <label for="last_name">Last Name *</label><input id="last_name" name="last_name" required>
+  <label for="email">Email *</label><input id="email" type="email" required>
+  <label for="phone">Phone</label><input id="phone" type="tel">
+  <label for="resume">Resume/CV *</label><input id="resume" type="file" required>
+  <label for="cover_letter_text">Cover Letter</label><textarea id="cover_letter_text"></textarea>
+  <!--CONSENT-->
+  <button type="submit">Submit application</button>
+</form></body></html>

@@ -1,0 +1,38 @@
+# Copy to config/profile.yaml and fill in. Everything here is used to fill forms and write notes.
+candidate:
+  first_name: Jane
+  last_name: Doe
+  email: jane@example.com
+  phone: "+91 98765 43210"
+  location: Bengaluru, India
+  current_company: Example Corp
+  linkedin: https://www.linkedin.com/in/janedoe   # only used as a link on forms; never automated
+  github: https://github.com/janedoe
+  portfolio: ""
+  # One or two sentences the note writer can lean on
+  pitch: Backend engineer with 4 years of Python and distributed-systems experience.
+
+search:
+  # Job titles / keywords that the title must match (any of them)
+  titles: ["backend engineer", "software engineer", "python developer"]
+  # Words that boost a job's score when found in the description
+  must_have: ["python", "fastapi", "postgres", "aws"]
+  # Jobs whose title contains any of these are dropped
+  exclude: ["intern", "principal", "director", "staff"]
+  # Any of these in the location (case-insensitive) is accepted; empty = any
+  locations: ["remote", "bengaluru", "bangalore", "india"]
+  min_score: 35         # 0-100; jobs below this never reach the shortlist
+  shortlist_size: 15    # max jobs per daily batch
+
+sources:
+  # Public Greenhouse job boards: the token is the part after boards.greenhouse.io/
+  greenhouse: ["stripe", "airbnb"]
+  # Public Lever boards: the part after jobs.lever.co/
+  lever: ["netflix"]
+  remoteok: true
+  remotive: true
+
+notes:
+  tone: warm, concise, specific
+  max_words: 160
+  signature: "Best regards,\nJane Doe"

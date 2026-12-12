@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Application Agent</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Job Application Agent</h1>
+  <span id="mode" class="pill"></span>
+  <nav>
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    <button data-tab="batch">Today's batch</button>
+    <button data-tab="jobs">Jobs</button>
+    <button data-tab="apps">Applications</button>
+    <button data-tab="profile">Profile &amp; resume</button>
+  </nav>
+</header>
+<main>
+  <section id="dashboard" class="tab active">
+    <div class="cards" id="stats"></div>
+    <div class="row">
+      <button id="runBtn" class="primary">Find jobs now</button>
+      <button id="pauseBtn"></button>
+      <span id="runMsg" class="muted"></span>
+    </div>
+    <p class="muted">The agent scrapes and shortlists on its own, but <strong>nothing is submitted until you approve the batch</strong>.
+      Terms, consent and certification boxes and account sign-ups are always left for you. LinkedIn and Naukri are never automated.</p>
+    <h2>Activity</h2>
+    <ul id="events" class="events"></ul>
+  </section>
+
+  <section id="batch" class="tab">
+    <div class="row" id="batchHead"></div>
+    <div id="batchItems"></div>
+  </section>
+
+  <section id="jobs" class="tab">
+    <div class="row">
+      <input id="jobQ" placeholder="Search title or company">
+      <label>Min score <input id="jobMin" type="number" value="0" style="width:5em"></label>
+      <button id="jobSearch">Search</button>
+      <button id="addJobBtn">+ Add a job by hand</button>
+    </div>
+    <form id="addJob" class="card hidden">
+      <input name="title" placeholder="Title" required>
+      <input name="company" placeholder="Company" required>
+      <input name="url" placeholder="Job URL">
+      <input name="apply_email" placeholder="Apply email (if any)">
+      <input name="location" placeholder="Location">
+      <textarea name="description" placeholder="Paste the job description"></textarea>
+      <button class="primary">Save</button>
+    </form>
+    <table id="jobTable"></table>
+  </section>
+
+  <section id="apps" class="tab">
+    <div class="row">
+      <select id="appFilter">
+        <option value="">All</option><option value="needs_you">Needs you</option>
+        <option value="submitted">Submitted</option><option value="dry_run_ok">Dry run OK</option>
+        <option value="failed">Failed</option><option value="skipped">Skipped</option>
+      </select>
+    </div>
+    <table id="appTable"></table>
+  </section>
+
+  <section id="profile" class="tab">
+    <div class="card">
+      <h2>Resume</h2>
+      <p id="resumeInfo" class="muted"></p>
+      <input type="file" id="resumeFile" accept=".pdf,.docx,.txt">
+      <button id="uploadResume" class="primary">Upload</button>
+    </div>
+    <div class="card">
+      <h2>Profile &amp; search settings (JSON)</h2>
+      <p class="muted">Used to fill forms, filter jobs and write notes. Saved to config/profile.yaml.</p>
+      <textarea id="profileJson" rows="28" spellcheck="false"></textarea>
+      <button id="saveProfile" class="primary">Save profile</button>
+      <span id="profileMsg" class="muted"></span>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
